@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отправка формы через AJAX</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+
+
+  <!-- Modal window -->
+  <style>
+  .pop {
+  width: 60%;
+  margin: 0 auto;}
+  .popup-fade {
+  	display: none;
+  }
+  .popup-fade:before {
+  	content: '';
+  	background: #000;
+  	position: fixed;
+  	left: 0;
+  	top: 0;
+  	width: 100%;
+  	height: 100%;
+  	opacity: 0.7;
+  	z-index: 9999;
+  }
+  .popup {
+  	position: fixed;
+    text-align: center;
+    font-family: 'Chiron GoRound TC';
+  	top: 20%;
+  	left: 50%;
+  	padding: 20px;
+    width: 200px;
+    margin-left: -125px;
+  	background: #fff;
+  	border: 1px solid #307abf;
+  	z-index: 99999;
+  	opacity: 1;
+  }
+  .popup-close {
+    font-family: monospace;
+    font-size: 22px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    text-decoration: none;
+    color: #307abf;
+  }
+  /* .popup-open{ display: none;} */
+  </style>
+
+
+  <a class="popup-open" href="#">Открыть popup</a>
+  <div class="pop">
+  </div>
+  <div class="popup-fade">
+  	<div class="popup">
+  		<a class="popup-close" href="#">X</a>
+  		<p class="msg1">Сообщение успешно отправлено...</p>
+  	</div>
+  </div>
+  </div>
+  <!-- END  Modal window -->
+
+  <script src="https://yandex.st/jquery/2.1.1/jquery.min.js"></script>
+
+
+    <div class="form_container">
+    	<div id="message"></div>
+    	<form id="form_1" class="form_1">
+    		Телефон:<input type="text" name="us_phone"> <br>
+        Имя: <input type="text" name="us_name">
+        <input type="hidden" name="form_status" value="Нижняя форма">
+    		<input type="submit" name="send" value="Отправить">
+    	</form>
+    </div>
+
+<script>
+    $(".form_1").on("submit", function(){
+    	$.ajax({
+    		url: 'handler.php',
+    		method: 'post',
+    		dataType: 'html',
+    		data: $("#form_1").serialize(),
+    		success: function(data){
+          $('.popup-open').trigger('click');
+    			$('.msg1').html(data);
+    			$('#message').html(data);
+    		}
+    	});
+    	return false;
+    });
+
+
+  // Modal window
+  $(document).ready(function($) {
+  	$('.popup-open').click(function() {
+  		$('.popup-fade').fadeIn();
+  		return false;
+  	});
+
+  	$('.popup-close').click(function() {
+  		$(this).parents('.popup-fade').fadeOut();
+  		return false;
+  	});
+
+  	$(document).keydown(function(e) {
+  		if (e.keyCode === 27) {
+  			e.stopPropagation();
+  			$('.popup-fade').fadeOut();
+  		}
+  	});
+
+  	$('.popup-fade').click(function(e) {
+  		if ($(e.target).closest('.popup').length == 0) {
+  			$(this).fadeOut();
+  		}
+  	});
+  });
+  // End Modal window
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+
+Disallow: /orders.php
+Disallow: /yes
+Disallow: /demontazh
